@@ -1,0 +1,243 @@
+[
+  {
+    "id": "ba-gac",
+    "ten_chinh": "Ba Gạc",
+    "ten_khac": "Ba gạc bốn lá.",
+    "ten_khoa_hoc": "Rauvolfia tetraphylla L",
+    "bai_tho": [],
+    "bo_phan_dung": "rễ, cây, lá",
+    "tvqk": "rễ có vị đắng, tính hàn, hơi có độc; vào Can, Tâm.",
+    "cong_nang": "thanh nhiệt, giải độc, hoạt huyết, hạ huyết áp, làm tim đập chậm, an thần gây ngủ, thu nhỏ đồng tử. (Thuốc lên vùng đầu)",
+    "chu_tri": "huyết áp cao, đau đầu, mất ngủ, choáng váng do huyết áp cao; ngoại cảm thấp nhiệt, động kinh, ghẻ lở, rắn cắn, chấn thương.",
+    "lieu_luong": "4-6gr/ngày sắc uống. Rễ (sao sơ) mạnh hơn cây lá.",
+    "luu_y": "Tánh dược rất mạnh nên dùng liều thấp và không nên dùng kéo dài.",
+    "hinh_anh": [
+      "data/images/ba-gac/img_1.png",
+      "data/images/ba-gac/img_2.png",
+      "data/images/ba-gac/img_3.jpg",
+      "data/images/ba-gac/img_4.png",
+      "data/images/ba-gac/img_5.png"
+    ]
+  },
+  {
+    "id": "ba-benh",
+    "ten_chinh": "Bá Bệnh",
+    "ten_khac": "Bách bệnh; Mật nhơn; Tho nan, Mật nhân.",
+    "ten_khoa_hoc": "Eurycoma longifolia Jack",
+    "bai_tho": [
+      "Bá Bệnh đắng trợ âm giáng khí,",
+      "Chứng giả hàn giả nhiệt vô căn.",
+      "Khi lên cơn ớn lạnh giáng thăng,",
+      "Lọc máu huyết đón ngăn chặn cử."
+    ],
+    "bo_phan_dung": "cây, lá, rễ (mạnh nhất)",
+    "tvqk": "đắng, bình; Vào Can, Đởm, Tỳ",
+    "cong_nang": "điều hòa khí huyết, tiêu thực, kích thích tiêu hóa, hoạt huyết, bổ Gan Mật. (Lá đi lên vùng đầu, hoạt huyết giúp phục hồi trí nhớ).",
+    "chu_tri": "chữa được nhiều chứng bệnh, chữa khí hư huyết kém, ăn uống không tiêu, trong ngực có cục tích tụ do khí lạnh, gân đờ xương yếu, tay chân tê đau, nhức mỏi, sốt rét do Gan.",
+    "lieu_luong": "2-6gr/ngày (ngâm rượu mạnh hơn) nên uống lúc no.",
+    "luu_y": "Phụ nữ có thai không dùng. Người bị đau bao tử khi uống có cảm giác buồn nôn.",
+    "hinh_anh": [
+      "data/images/ba-benh/img_1.jpg",
+      "data/images/ba-benh/img_2.jpg",
+      "data/images/ba-benh/img_3.jpg",
+      "data/images/ba-benh/img_4.jpg",
+      "data/images/ba-benh/img_5.jpg",
+      "data/images/ba-benh/img_6.jpg"
+    ]
+  },
+  {
+    "id": "binh-bat",
+    "ten_chinh": "Bình Bát",
+    "ten_khac": "Mảnh bát, Bình bát dây",
+    "ten_khoa_hoc": "Coccinia grandis L. Voigt",
+    "bai_tho": [
+      "Bình Bát ngọt khí hàn nhiệt thối,",
+      "Giáng hỏa trừ ban trái mê cuồng.",
+      "Hay thanh Can, Tỳ cũng hòa luôn,",
+      "Lại nhuận Phế lợi nơi tiểu tiện"
+    ],
+    "bo_phan_dung": "dây, lá",
+    "tvqk": "ngọt, hàn; vào Can, Tỳ, Phế",
+    "cong_nang": "giáng hỏa, thanh nhiệt, lợi tiểu",
+    "chu_tri": "tiểu gắt, các chứng nóng nhiệt.",
+    "lieu_luong": "12-20gr/ngày sắc uống. Đọt non có thể dùng nấu canh ăn.",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/binh-bat/img_1.png",
+      "data/images/binh-bat/img_2.jpg",
+      "data/images/binh-bat/img_3.png",
+      "data/images/binh-bat/img_4.png",
+      "data/images/binh-bat/img_5.png"
+    ]
+  },
+  {
+    "id": "bong-bong",
+    "ten_chinh": "Bòng Bong",
+    "ten_khac": "Hải kim sa",
+    "ten_khoa_hoc": "Lygodium microphyllum (Cav.) R.Br.",
+    "bai_tho": [
+      "Dây Bòng Bong thương hàn giải độc,",
+      "Tánh ấm mà vị lạt khai nồng.",
+      "Trị nhức đầu sổ mũi óc long,",
+      "Rồi lại chữa thông hơi giáng khí."
+    ],
+    "bo_phan_dung": "dây lá trên mặt đất",
+    "tvqk": "lạt, ấm; vào Phế.",
+    "cong_nang": "giải độc, giáng khí, ức chế hệ thần kinh.",
+    "chu_tri": "Nhức đầu, chóng mặt, rối loạn tiền đình, sổ mũi, chảy mũi trong, đầu ê ẩm (kèm với lá Ngũ Trảo để đưa khí lên não).",
+    "lieu_luong": "6-10gr/ngày sắc uống. Dùng 30-40gr tươi để xông cảm hàn cùng với Lá Bồ bồ, lá Ngũ Trảo, Tía Tô,… Nếu cảm phong hàn thêm trái Ké đầu ngựa để uống.",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bong-bong/img_1.png",
+      "data/images/bong-bong/img_2.png",
+      "data/images/bong-bong/img_3.jpg",
+      "data/images/bong-bong/img_4.png",
+      "data/images/bong-bong/img_5.png"
+    ]
+  },
+  {
+    "id": "bum-sum",
+    "ten_chinh": "Bùm Sụm",
+    "ten_khac": "Tân diệp, Cùm rụm lá nhỏ, Cùm rụm răng, Ruối huầy, Cườm rụng",
+    "ten_khoa_hoc": "Carmona microphylla (Lam.) G. Don",
+    "bai_tho": [
+      "Cây Bùm Sụm chát bình giúp Cật",
+      "Thanh Bàng Quang lại giải trái ban",
+      "Trợ mạnh Tỳ giúp Vỵ đặng an,",
+      "Bệnh tích tụ cần dùng thông đạt"
+    ],
+    "bo_phan_dung": "Toàn cây",
+    "tvqk": "chát bình; vào Tỳ Thận, Bàng Quang",
+    "cong_nang": "thanh nhiệt giải độc, thanh Bàng Quang, trợ khí cho bao tử (làm ấm), làm ấm Thận.",
+    "chu_tri": "ăn kém, đầy bụng khó tiêu; tiểu gắt tiểu buốt; tiểu đêm nhiều lần (kèm Cù Đèn sao vàng).",
+    "lieu_luong": "8-12gr/ngày sắc uống (Sao sơ).",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bum-sum/img_1.png",
+      "data/images/bum-sum/img_2.png",
+      "data/images/bum-sum/img_3.jpg",
+      "data/images/bum-sum/img_4.png",
+      "data/images/bum-sum/img_5.png"
+    ]
+  },
+  {
+    "id": "bac-thau",
+    "ten_chinh": "Bạc Thau",
+    "ten_khac": "Bạc thau dây, Bạc sau; Bạch hoa đằng, Thảo bạc, Chấp miên.",
+    "ten_khoa_hoc": "Argyreia acuta Lour.",
+    "bai_tho": [],
+    "bo_phan_dung": "dây, lá",
+    "tvqk": "vị hơi chua, hơi đắng nhạt, tính mát vào Phế, Bàng Quang, Thận.",
+    "cong_nang": "thanh nhiệt, lợi thủy, giải độc, sát trùng, tiêu viêm, làm ấm Phổi, trừ ho.",
+    "chu_tri": "thường dùng trị bí tiểu tiện, đái ít, đái gắt, nước tiểu đục, bạch đới, ngứa lở, mụn nhọt, sốt rét, ho, viêm Phế quản cấp mạn.",
+    "lieu_luong": "6-12gr/ngày (sắc uống).",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bac-thau/img_1.png",
+      "data/images/bac-thau/img_2.png",
+      "data/images/bac-thau/img_3.jpg",
+      "data/images/bac-thau/img_4.png",
+      "data/images/bac-thau/img_5.jpg"
+    ]
+  },
+  {
+    "id": "bac-dau",
+    "ten_chinh": "Bạc Đầu",
+    "ten_khac": "Dạ hương ngưu; Bạch đầu ông; Bạc đầu nâu; Nụ áo hoa tím",
+    "ten_khoa_hoc": "Vernonia cinerea L. Less",
+    "bai_tho": [
+      "Bạc Đầu mát vị thời nhẫn đắng,",
+      "Giải nhiệt trừ bạch đái trái ban.",
+      "Hòa Tỳ cùng mát Phổi, thanh Can,",
+      "Thông huyết dịch trị về ho nhiệt."
+    ],
+    "bo_phan_dung": "Toàn cây, lá.",
+    "tvqk": "Đắng, mát; vào Tỳ, Phế, Can.",
+    "cong_nang": "thanh nhiệt giải độc, chỉ khái, tiêu viêm.",
+    "chu_tri": "ho khan, huyết trắng, mụn nhọt.",
+    "lieu_luong": "Dạng khô 10-20gr/ngày. Dùng tươi: lấy đọt non giã đắp mụt bạc đầu mới nổi (mụt có đầu đỏ, giữa có điểm trắng, gây đau nhức nhiều). Đối với hạch cũng có thể dùng đắp tương tự như mụt bạc đầu.",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bac-dau/img_1.png",
+      "data/images/bac-dau/img_2.png",
+      "data/images/bac-dau/img_3.jpg",
+      "data/images/bac-dau/img_4.png",
+      "data/images/bac-dau/img_5.png"
+    ]
+  },
+  {
+    "id": "bach-dan-huong",
+    "ten_chinh": "Bạch Đàn Hương",
+    "ten_khac": "TÊN KHOA HỌC: Premna cordifolia Roxb.Bạch Đàn Hương trợ Tỳ Vị đượcKhí ấm cay ói mửa cầm hayHoặc bụng đau bải oải chân tayTrị bụng tức thủng sưng được mạnhBỘ PHẬN DÙNG: láTVQK: vị the, tính ấm, mùi thơm; vào Phế, TỳCÔNG NĂNG: phát tán mồ hôi, giải độc, thông hơi trừ thấp. CHỦ TRỊ: thường dùng trị ho, giải các uế khí, ẩm thấp, chữa đau khớp nhức xương, làm mạnh gân, nhất là đau cột sống, Phổi Thận ứ nước, đau dạ dày, cảm ói do lạnh. LIỀU LƯỢNG: 10-20gr lá sắc uống.(nếu bệnh nặng có thể dùng 30-40gr) TÊN KHÁC: TÊN KHOA HỌC: Premna cordifolia Roxb.Bạch Đàn Hương trợ Tỳ Vị đượcKhí ấm cay ói mửa cầm hayHoặc bụng đau bải oải chân tayTrị bụng tức thủng sưng được mạnhBỘ PHẬN DÙNG: láTVQK: vị the, tính ấm, mùi thơm; vào Phế, TỳCÔNG NĂNG: phát tán mồ hôi, giải độc, thông hơi trừ thấp. CHỦ TRỊ: thường dùng trị ho, giải các uế khí, ẩm thấp, chữa đau khớp nhức xương, làm mạnh gân, nhất là đau cột sống, Phổi Thận ứ nước, đau dạ dày, cảm ói do lạnh. LIỀU LƯỢNG: 10-20gr lá sắc uống.(nếu bệnh nặng có thể dùng 30-40gr)BẠCH ĐÀN HƯƠNGBẠCH ĐÀN HƯƠNG",
+    "ten_khoa_hoc": "Premna cordifolia Roxb.",
+    "bai_tho": [
+      "Bạch Đàn Hương trợ Tỳ Vị được",
+      "Khí ấm cay ói mửa cầm hay",
+      "Hoặc bụng đau bải oải chân tay",
+      "Trị bụng tức thủng sưng được mạnh"
+    ],
+    "bo_phan_dung": "lá",
+    "tvqk": "vị the, tính ấm, mùi thơm; vào Phế, Tỳ",
+    "cong_nang": "phát tán mồ hôi, giải độc, thông hơi trừ thấp.",
+    "chu_tri": "thường dùng trị ho, giải các uế khí, ẩm thấp, chữa đau khớp nhức xương, làm mạnh gân, nhất là đau cột sống, Phổi Thận ứ nước, đau dạ dày, cảm ói do lạnh.",
+    "lieu_luong": "10-20gr lá sắc uống. (nếu bệnh nặng có thể dùng 30-40gr)",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bach-dan-huong/img_1.png",
+      "data/images/bach-dan-huong/img_2.png",
+      "data/images/bach-dan-huong/img_3.jpg",
+      "data/images/bach-dan-huong/img_4.png",
+      "data/images/bach-dan-huong/img_5.png"
+    ]
+  },
+  {
+    "id": "bo-bo",
+    "ten_chinh": "Bồ Bồ",
+    "ten_khac": "Thủy xương bồ",
+    "ten_khoa_hoc": "Acorus calamus L.",
+    "bai_tho": [
+      "Bồ Bồ trị thương hàn không trể,",
+      "Vị ấm cay phát hạn bình an.",
+      "Ấm Phổi Tỳ rồi lại trục hàn,",
+      "Hoặc điều trị ho đàm sốt rét."
+    ],
+    "bo_phan_dung": "lá, thân, củ",
+    "tvqk": "cay, ấm; vào Phế, Tỳ",
+    "cong_nang": "lá phát hãn tán hàn; thân củ trục hàn, kích thích tiêu hóa; tiêu thực tan đàm ẩm trong vị quản; khai khiếu.",
+    "chu_tri": "lá chữa cảm hàn; củ giúp chữa các chứng khiếu bế do lạnh như tai ù, mắt mờ, chảy mũi…; đàm trong vị quản.",
+    "lieu_luong": "lá dùng tươi xông cảm hàn hoặc dùng khô 6-12gr/ngày sắc uống. Thân củ (củ sao vàng) dùng 6-12gr/ngày Nếu đàm nhiều có thể dùng đến 20gr/ngày sắc uống nhưng không dùng kéo dài trong khoảng 1-2 ngày vì nếu dùng liều lượng cao kéo dài do tính nóng của Bồ Bồ gây mất tân dịch.",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bo-bo/img_1.jpg",
+      "data/images/bo-bo/img_2.png",
+      "data/images/bo-bo/img_3.jpg",
+      "data/images/bo-bo/img_4.png",
+      "data/images/bo-bo/img_5.png"
+    ]
+  },
+  {
+    "id": "bo-ngot",
+    "ten_chinh": "Bồ Ngót",
+    "ten_khac": "Đông phong thảo, Bù ngót, Chùm ngọt, Hắc diện thần.",
+    "ten_khoa_hoc": "Sauropus androgynus (L.) Merr.",
+    "bai_tho": [
+      "Cây Bù Ngót khí bình vị lạt,",
+      "Lá, rễ hàn giải nhiệt, mát Tỳ.",
+      "Lợi gân xương tu bổ Thận suy,",
+      "Rễ tẩm mật sao qua lương huyết."
+    ],
+    "bo_phan_dung": "toàn cây.",
+    "tvqk": "lạt, bình; Vào Thận, Tỳ",
+    "cong_nang": "thanh nhiệt, lương huyết, bổ Thận âm",
+    "chu_tri": "chữa các chứng huyết nhiệt, Thận âm hư.",
+    "lieu_luong": "rễ tẩm mật sao sơ 3-6gr/ngày sắc uống. Thân lá 6-12gr/ngày sắc uống.",
+    "luu_y": "",
+    "hinh_anh": [
+      "data/images/bo-ngot/img_1.png",
+      "data/images/bo-ngot/img_2.png",
+      "data/images/bo-ngot/img_3.png",
+      "data/images/bo-ngot/img_4.jpg",
+      "data/images/bo-ngot/img_5.png"
+    ]
+  }
+]

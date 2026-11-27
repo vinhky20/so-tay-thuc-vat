@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu Thực vật & Dược liệu</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --text: #1c241d;
+      --muted: #5b685d;
+      --accent: #256347;
+      --accent-soft: #e3f1ea;
+      --warn-bg: #fff6e5;
+      --warn-border: #e5a93c;
+      --warn-text: #7c4d00;
+      --border: #dce3d9;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(20, 35, 25, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .role-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .role-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 0 6px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .part-select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 8px 0 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: var(--surface-alt);
+    }
+
+    .card-thumb-empty {
+      width: 100%;
+      height: 175px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .sci-name {
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Modal chi tiết */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 18, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .field-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field-item {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .poem {
+      white-space: pre-line;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <h1>Sổ tay Thực vật & Dược liệu</h1>
+        <p id="roleDesc">Chế độ Học sinh: Tập trung hình ảnh nhận diện, tên gọi và đặc điểm</p>
+      </div>
+      <div class="role-switch" role="group" aria-label="Chọn đối tượng xem">
+        <button id="btnStudent" class="role-btn active" type="button" onclick="setRole('student')">Học sinh</button>
+        <button id="btnMonk" class="role-btn" type="button" onclick="setRole('monk')">Người dùng khác</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Tìm theo tên cây, tên khác, tên khoa học, công năng, chủ trị..."
+        oninput="renderList()"
+      />
+      <select id="partFilter" class="part-select" onchange="renderList()">
+        <option value="">Tất cả bộ phận dùng</option>
+      </select>
+    </section>
+
+    <div class="meta-bar">
+      <span id="countText">Đang tải dữ liệu...</span>
+      <span id="currentRoleBadge">Vai trò: Học sinh</span>
+    </div>
+
+    <section id="plantGrid" class="grid"></section>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <div id="modalSci" class="sci-name"></div>
+        </div>
+        <button class="close-btn" type="button" onclick="closeModal()">Đóng</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    let plantsData = [];
+    let currentRole = localStorage.getItem("plant_role") || "student";
+    let selectedPlantId = null;
+
+    function normalizeText(str = "") {
+      return String(str)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      localStorage.setItem("plant_role", role);
+
+      const isMonk = role === "monk";
+      document.getElementById("btnStudent").classList.toggle("active", !isMonk);
+      document.getElementById("btnMonk").classList.toggle("active", isMonk);
+      document.getElementById("currentRoleBadge").textContent =
+        isMonk ? "Vai trò: Người dùng khác (Đầy đủ tra cứu)" : "Vai trò: Học sinh (Nhận diện & đặc điểm)";
+      document.getElementById("roleDesc").textContent = isMonk
+        ? "Chế độ Người dùng khác: Đầy đủ TVQK, công năng, chủ trị, liều lượng và lưu ý"
+        : "Chế độ Học sinh: Tập trung hình ảnh nhận diện, tên gọi và đặc điểm";
+
+      renderList();
+      if (selectedPlantId) {
+        const plant = plantsData.find((p) => p.id === selectedPlantId);
+        if (plant) openModal(plant);
+      }
+    }
+
+    function populatePartFilter(plants) {
+      const select = document.getElementById("partFilter");
+      const parts = new Set();
+      plants.forEach((p) => {
+        if (p.bo_phan_dung) {
+          p.bo_phan_dung.split(/[,;]/).forEach((part) => {
+            const clean = part.trim();
+            if (clean) parts.add(clean);
+          });
+        }
+      });
+      Array.from(parts)
+        .sort((a, b) => a.localeCompare(b, "vi"))
+        .forEach((part) => {
+          const opt = document.createElement("option");
+          opt.value = part;
+          opt.textContent = `${part}`;
+          select.appendChild(opt);
+        });
+    }
+
+    function matchesFilter(plant, query, selectedPart) {
+      if (selectedPart) {
+        const plantPartNorm = normalizeText(plant.bo_phan_dung || "");
+        if (!plantPartNorm.includes(normalizeText(selectedPart))) {
+          return false;
+        }
+      }
+
+      if (!query) return true;
+
+      const q = normalizeText(query);
+      const searchableFields = [
+        plant.ten_chinh,
+        plant.ten_khac,
+        plant.ten_khoa_hoc,
+        plant.bo_phan_dung,
+        ...(Array.isArray(plant.bai_tho) ? plant.bai_tho : []),
+      ];
+
+      // Người dùng khác có thể tìm thêm theo công năng, chủ trị, TVQK
+      if (currentRole === "monk") {
+        searchableFields.push(plant.tvqk, plant.cong_nang, plant.chu_tri, plant.lieu_luong, plant.luu_y);
+      }
+
+      return normalizeText(searchableFields.join(" ")).includes(q);
+    }
+
+    function renderList() {
+      const query = document.getElementById("searchInput").value.trim();
+      const selectedPart = document.getElementById("partFilter").value;
+      const grid = document.getElementById("plantGrid");
+
+      const filtered = plantsData.filter((p) => matchesFilter(p, query, selectedPart));
+      document.getElementById("countText").textContent =
+        `Hiển thị ${filtered.length} / ${plantsData.length} loại thực vật`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">Không tìm thấy loại thực vật phù hợp.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((plant) => {
+          const firstImg = Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0 ? plant.hinh_anh[0] : "";
+          const thumbHtml = firstImg
+            ? `<img class="card-thumb" src="${escapeHtml(firstImg)}" alt="${escapeHtml(plant.ten_chinh)}" loading="lazy" />`
+            : `<div class="card-thumb-empty">Chưa có ảnh</div>`;
+
+          const extraSummary =
+            currentRole === "monk" && plant.chu_tri
+              ? `<div class="card-sub"><strong>Chủ trị:</strong> ${escapeHtml(plant.chu_tri)}</div>`
+              : plant.ten_khac
+              ? `<div class="card-sub">Tên khác: ${escapeHtml(plant.ten_khac)}</div>`
+              : "";
+
+          return `
+            <article class="card" onclick="openModalById('${escapeHtml(plant.id)}')">
+              ${thumbHtml}
+              <div class="card-body">
+                <h3 class="card-title">${escapeHtml(plant.ten_chinh)}</h3>
+                ${plant.ten_khoa_hoc ? `<div class="sci-name">${escapeHtml(plant.ten_khoa_hoc)}</div>` : ""}
+                ${extraSummary}
+                <div class="badge-row">
+                  ${plant.bo_phan_dung ? `<span class="badge">${escapeHtml(plant.bo_phan_dung)}</span>` : ""}
+                  ${Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0
+                    ? `<span class="badge">${plant.hinh_anh.length} ảnh</span>`
+                    : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openModalById(id) {
+      const plant = plantsData.find((p) => p.id === id);
+      if (plant) openModal(plant);
+    }
+
+    function openModal(plant) {
+      selectedPlantId = plant.id;
+      document.getElementById("modalTitle").textContent = plant.ten_chinh || "Chi tiết thực vật";
+      document.getElementById("modalSci").textContent = plant.ten_khoa_hoc || "";
+
+      const imagesHtml =
+        Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0
+          ? `<div class="gallery">
+              ${plant.hinh_anh
+                .map(
+                  (src) =>
+                    `<img src="${escapeHtml(src)}" alt="${escapeHtml(plant.ten_chinh)}" onclick="window.open('${escapeHtml(src)}', '_blank')" />`
+                )
+                .join("")}
+            </div>`
+          : `<p class="card-sub">Chưa có hình ảnh cho mục này.</p>`;
+
+      const poemText = Array.isArray(plant.bai_tho) ? plant.bai_tho.join("\n") : plant.bai_tho || "";
+
+      const studentFields = [
+        plant.ten_khac && `<div class="field-item"><div class="field-label">Tên khác</div><div>${escapeHtml(plant.ten_khac)}</div></div>`,
+        plant.bo_phan_dung && `<div class="field-item"><div class="field-label">Bộ phận dùng</div><div>${escapeHtml(plant.bo_phan_dung)}</div></div>`,
+        poemText && `<div class="field-item"><div class="field-label">Đặc điểm / Tính vị (thơ)</div><div class="poem">${escapeHtml(poemText)}</div></div>`,
+      ].filter(Boolean);
+
+      const monkFields =
+        currentRole === "monk"
+          ? [
+              plant.tvqk && `<div class="field-item"><div class="field-label">TVQK</div><div>${escapeHtml(plant.tvqk)}</div></div>`,
+              plant.cong_nang && `<div class="field-item"><div class="field-label">Công năng</div><div>${escapeHtml(plant.cong_nang)}</div></div>`,
+              plant.chu_tri && `<div class="field-item"><div class="field-label">Chủ trị</div><div>${escapeHtml(plant.chu_tri)}</div></div>`,
+              plant.lieu_luong && `<div class="field-item"><div class="field-label">Liều lượng & cách dùng</div><div>${escapeHtml(plant.lieu_luong)}</div></div>`,
+              plant.luu_y && `<div class="field-item warn-box"><div class="field-label">Lưu ý</div><div>${escapeHtml(plant.luu_y)}</div></div>`,
+            ].filter(Boolean)
+          : [];
+
+      document.getElementById("modalBody").innerHTML = `
+        ${imagesHtml}
+        <div class="field-list">
+          ${[...studentFields, ...monkFields].join("")}
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() {
+      selectedPlantId = null;
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "detailModal") closeModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    async function init() {
+      setRole(currentRole);
+      try {
+        const res = await fetch("data/plants.json");
+        if (!res.ok) throw new Error("Không tải được data/plants.json");
+        plantsData = await res.json();
+        populatePartFilter(plantsData);
+        renderList();
+      } catch (err) {
+        document.getElementById("countText").textContent = "Lỗi tải dữ liệu";
+        document.getElementById("plantGrid").innerHTML = `
+          <div class="empty-state">
+            Không đọc được <code>data/plants.json</code>. Hãy chạy qua local server (ví dụ <code>python -m http.server</code>) và kiểm tra đã chạy <code>parse_docs.py</code> chưa.
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
