@@ -3,598 +3,1198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tra cứu Thực vật & Dược liệu</title>
+  <title>Tra Cứu Thực Vật &amp; Dược Liệu</title>
   <style>
     :root {
-      --bg: #f6f7f5;
-      --surface: #ffffff;
-      --surface-alt: #eef2ec;
-      --text: #1c241d;
-      --muted: #5b685d;
-      --accent: #256347;
-      --accent-soft: #e3f1ea;
-      --warn-bg: #fff6e5;
-      --warn-border: #e5a93c;
-      --warn-text: #7c4d00;
-      --border: #dce3d9;
+      --bg-page: #f5f7f2;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef3ea;
+      --text-main: #1b281e;
+      --text-muted: #526356;
+      --accent: #256d3b;
+      --accent-hover: #1b532c;
+      --accent-soft: #e3f1e7;
+      --warn-bg: #fff6e8;
+      --warn-border: #e6a23c;
+      --warn-text: #7a4900;
+      --border: #d8e2d7;
+      --shadow-sm: 0 2px 8px rgba(20, 40, 25, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 40, 25, 0.12);
       --radius: 12px;
-      --shadow: 0 4px 18px rgba(20, 35, 25, 0.06);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.55;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+    body.modal-open {
+      overflow: hidden;
     }
 
-    .wrap {
-      max-width: 1120px;
+    .container {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 24px 18px 48px;
     }
 
-    .topbar {
+    header.site-header {
+      background: linear-gradient(135deg, #1d5c31 0%, #2c7a44 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 0;
+      gap: 16px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
+    .brand-block h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
       letter-spacing: -0.01em;
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .brand-block p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
     }
 
-    .role-switch {
+    .role-switcher {
       display: inline-flex;
-      background: var(--surface-alt);
+      background: rgba(255, 255, 255, 0.16);
       padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 4px;
     }
 
     .role-btn {
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 999px;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--muted);
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
     .role-btn.active {
-      background: var(--accent);
-      color: #fff;
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
-    .controls {
+    .toolbar {
+      margin-top: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 109, 59, 0.15);
+    }
+
+    .status-bar {
+      margin: 16px 0 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 16px 0 6px;
-    }
-
-    .search-input {
-      flex: 1 1 260px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .search-input:focus {
-      outline: 2px solid var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .part-select {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding: 8px 0 14px;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-      padding-bottom: 40px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .card {
-      background: var(--surface);
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plant-card {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .plant-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #9ec5a9;
     }
 
     .card-thumb {
       width: 100%;
-      height: 175px;
-      object-fit: cover;
-      background: var(--surface-alt);
+      height: 190px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
     }
 
-    .card-thumb-empty {
+    .card-thumb img {
       width: 100%;
-      height: 175px;
-      display: grid;
-      place-items: center;
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-size: 0.85rem;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumb .no-img {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 12px;
+      text-align: center;
     }
 
     .card-body {
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       flex: 1;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.15rem;
+      color: var(--text-main);
     }
 
-    .sci-name {
+    .card-sci {
+      margin: 0;
       font-style: italic;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .card-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .card-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
-    .badge-row {
-      margin-top: auto;
-      padding-top: 8px;
+    .card-meta strong {
+      color: var(--text-main);
+    }
+
+    .pagination {
+      margin-top: 26px;
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .badge {
-      font-size: 0.78rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 3px 8px;
-      border-radius: 6px;
+    .page-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.9rem;
       font-weight: 500;
+      cursor: pointer;
     }
 
-    /* Modal chi tiết */
+    .page-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 18, 0.55);
+      background: rgba(12, 22, 15, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      padding: 18px;
+      z-index: 1000;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal {
-      background: var(--surface);
+    .modal-dialog {
+      background: var(--bg-surface);
       border-radius: 16px;
-      max-width: 760px;
+      max-width: 820px;
       width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      position: relative;
     }
 
-    .modal-head {
+    .modal-scroll {
+      padding: 24px;
+      overflow-y: auto;
+      max-height: 90vh;
+      scrollbar-width: thin;
+      scrollbar-color: #b7c9b8 transparent;
+    }
+
+    .modal-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
+      justify-content: space-between;
       gap: 12px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .modal-head h2 {
+    .modal-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.45rem;
     }
 
-    .close-btn {
+    .btn-close-modal {
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 7px 14px;
       border-radius: 8px;
-      padding: 6px 12px;
-      cursor: pointer;
+      font-size: 0.9rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-close-modal:hover {
+      background: #dce7d8;
     }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
-      margin: 14px 0;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .gallery img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 10px;
+    .gallery-item {
       border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .detail-row {
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .detail-warning {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--warn-text);
+    }
+
+    .detail-warning .detail-label {
+      color: var(--warn-text);
+    }
+
+    .poem-box {
+      background: #edf7f0;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-style: italic;
+      color: #164425;
+    }
+
+    .poem-line {
+      margin: 2px 0;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 8, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
       cursor: pointer;
     }
 
-    .field-list {
-      display: grid;
-      gap: 10px;
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
       margin-top: 12px;
-    }
-
-    .field-item {
-      background: var(--bg);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .poem {
-      white-space: pre-line;
-      font-style: italic;
-      color: var(--text);
-    }
-
-    .warn-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
+      color: #f0f5f1;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 720px;
     }
 
     .empty-state {
       grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: var(--radius);
+      background: var(--bg-surface);
       border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <div class="brand">
-        <h1>Sổ tay Thực vật & Dược liệu</h1>
-        <p id="roleDesc">Chế độ Học sinh: Tập trung hình ảnh nhận diện, tên gọi và đặc điểm</p>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand-block">
+        <h1>Tra Cứu Thực Vật &amp; Dược Liệu</h1>
+        <p>Cơ sở dữ liệu thực vật, phân loại học, bài thơ dược liệu và thông tin dược học</p>
       </div>
-      <div class="role-switch" role="group" aria-label="Chọn đối tượng xem">
-        <button id="btnStudent" class="role-btn active" type="button" onclick="setRole('student')">Học sinh</button>
-        <button id="btnMonk" class="role-btn" type="button" onclick="setRole('monk')">Người dùng khác</button>
+      <div class="role-switcher" role="group" aria-label="Chọn vai trò người dùng">
+        <button type="button" id="roleStudentBtn" class="role-btn" data-role="student">Học sinh</button>
+        <button type="button" id="roleOtherBtn" class="role-btn" data-role="other">Người dùng khác</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap">
-    <section class="controls">
+    <section class="toolbar" aria-label="Bộ lọc và tìm kiếm">
       <input
-        id="searchInput"
-        class="search-input"
         type="search"
-        placeholder="Tìm theo tên cây, tên khác, tên khoa học, công năng, chủ trị..."
-        oninput="renderList()"
+        id="searchInput"
+        class="input-control"
+        placeholder="Tìm kiếm theo tên cây, tên khác, tên khoa học, bộ phận dùng, họ, lớp, ngành..."
+        autocomplete="off"
       />
-      <select id="partFilter" class="part-select" onchange="renderList()">
+      <select id="partFilter" class="select-control" aria-label="Lọc theo bộ phận dùng">
         <option value="">Tất cả bộ phận dùng</option>
       </select>
     </section>
 
-    <div class="meta-bar">
-      <span id="countText">Đang tải dữ liệu...</span>
-      <span id="currentRoleBadge">Vai trò: Học sinh</span>
+    <div class="status-bar">
+      <div id="resultSummary">Đang tải dữ liệu...</div>
+      <div id="roleHint"></div>
     </div>
 
-    <section id="plantGrid" class="grid"></section>
-  </main>
+    <main id="plantGrid" class="grid" aria-live="polite"></main>
 
-  <div id="detailModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <div>
-          <h2 id="modalTitle"></h2>
-          <div id="modalSci" class="sci-name"></div>
+    <nav id="paginationBar" class="pagination" aria-label="Phân trang"></nav>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-scroll" id="modalScroll">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <div id="modalSubtitle" class="card-sci"></div>
+          </div>
+          <button type="button" id="closeModalBtn" class="btn-close-modal">Đóng</button>
         </div>
-        <button class="close-btn" type="button" onclick="closeModal()">Đóng</button>
+        <div id="modalGallery" class="gallery"></div>
+        <div id="modalFields" class="detail-list"></div>
       </div>
-      <div id="modalBody"></div>
     </div>
   </div>
 
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" id="closeLightboxBtn" class="lightbox-close" title="Đóng ảnh">✕</button>
+    <img id="lightboxImg" class="lightbox-img" alt="" />
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
   <script>
-    let plantsData = [];
-    let currentRole = localStorage.getItem("plant_role") || "student";
-    let selectedPlantId = null;
+    (function () {
+      "use strict";
 
-    function normalizeText(str = "") {
-      return String(str)
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/đ/g, "d");
-    }
+      var PAGE_SIZE = 9;
+      var ROLE_STORAGE_KEY = "cay_thuoc_role_v1";
 
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      var state = {
+        plants: [],
+        role: loadSavedRole(),
+        searchQuery: "",
+        selectedPart: "",
+        currentPage: 1,
+        activePlantId: null
+      };
 
-    function setRole(role) {
-      currentRole = role;
-      localStorage.setItem("plant_role", role);
+      var els = {
+        roleStudentBtn: document.getElementById("roleStudentBtn"),
+        roleOtherBtn: document.getElementById("roleOtherBtn"),
+        searchInput: document.getElementById("searchInput"),
+        partFilter: document.getElementById("partFilter"),
+        resultSummary: document.getElementById("resultSummary"),
+        roleHint: document.getElementById("roleHint"),
+        plantGrid: document.getElementById("plantGrid"),
+        paginationBar: document.getElementById("paginationBar"),
+        detailModal: document.getElementById("detailModal"),
+        modalDialog: document.getElementById("modalDialog"),
+        modalScroll: document.getElementById("modalScroll"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalSubtitle: document.getElementById("modalSubtitle"),
+        modalGallery: document.getElementById("modalGallery"),
+        modalFields: document.getElementById("modalFields"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        lightbox: document.getElementById("lightbox"),
+        lightboxImg: document.getElementById("lightboxImg"),
+        lightboxCaption: document.getElementById("lightboxCaption"),
+        closeLightboxBtn: document.getElementById("closeLightboxBtn")
+      };
 
-      const isMonk = role === "monk";
-      document.getElementById("btnStudent").classList.toggle("active", !isMonk);
-      document.getElementById("btnMonk").classList.toggle("active", isMonk);
-      document.getElementById("currentRoleBadge").textContent =
-        isMonk ? "Vai trò: Người dùng khác (Đầy đủ tra cứu)" : "Vai trò: Học sinh (Nhận diện & đặc điểm)";
-      document.getElementById("roleDesc").textContent = isMonk
-        ? "Chế độ Người dùng khác: Đầy đủ TVQK, công năng, chủ trị, liều lượng và lưu ý"
-        : "Chế độ Học sinh: Tập trung hình ảnh nhận diện, tên gọi và đặc điểm";
-
-      renderList();
-      if (selectedPlantId) {
-        const plant = plantsData.find((p) => p.id === selectedPlantId);
-        if (plant) openModal(plant);
-      }
-    }
-
-    function populatePartFilter(plants) {
-      const select = document.getElementById("partFilter");
-      const parts = new Set();
-      plants.forEach((p) => {
-        if (p.bo_phan_dung) {
-          p.bo_phan_dung.split(/[,;]/).forEach((part) => {
-            const clean = part.trim();
-            if (clean) parts.add(clean);
-          });
+      function loadSavedRole() {
+        try {
+          var saved = window.localStorage.getItem(ROLE_STORAGE_KEY);
+          if (saved === "student" || saved === "other") {
+            return saved;
+          }
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
         }
-      });
-      Array.from(parts)
-        .sort((a, b) => a.localeCompare(b, "vi"))
-        .forEach((part) => {
-          const opt = document.createElement("option");
-          opt.value = part;
-          opt.textContent = `${part}`;
-          select.appendChild(opt);
+        return "student";
+      }
+
+      function saveRole(role) {
+        try {
+          window.localStorage.setItem(ROLE_STORAGE_KEY, role);
+        } catch (e) {
+          // Bỏ qua lỗi lưu trữ cục bộ
+        }
+      }
+
+      function stripDiacriticsVi(str) {
+        if (!str) return "";
+        var s = String(str);
+        var mapPairs = [
+          ["àáảãạăằắẳẵặâầấẩẫậ", "a"],
+          ["ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬ", "A"],
+          ["èéẻẽẹêềếểễệ", "e"],
+          ["ÈÉẺẼẸÊỀẾỂỄỆ", "E"],
+          ["ìíỉĩị", "i"],
+          ["ÌÍỈĨỊ", "I"],
+          ["òóỏõọôồốổỗộơờớởỡợ", "o"],
+          ["ÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢ", "O"],
+          ["ùúủũụưừứửữự", "u"],
+          ["ÙÚỦŨỤƯỪỨỬỮỰ", "U"],
+          ["ỳýỷỹỵ", "y"],
+          ["ỲÝỶỸỴ", "Y"],
+          ["đ", "d"],
+          ["Đ", "D"]
+        ];
+        var out = "";
+        for (var i = 0; i < s.length; i++) {
+          var ch = s.charAt(i);
+          var replaced = ch;
+          for (var j = 0; j < mapPairs.length; j++) {
+            if (mapPairs[j][0].indexOf(ch) !== -1) {
+              replaced = mapPairs[j][1];
+              break;
+            }
+          }
+          out += replaced;
+        }
+        return out;
+      }
+
+      function normalizeText(str) {
+        if (!str) return "";
+        var base = stripDiacriticsVi(String(str)).toLowerCase();
+        var cleaned = "";
+        var prevSpace = false;
+        for (var i = 0; i < base.length; i++) {
+          var ch = base.charAt(i);
+          var code = ch.charCodeAt(0);
+          var isAlphaNum = (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+          if (isAlphaNum) {
+            cleaned += ch;
+            prevSpace = false;
+          } else if (!prevSpace) {
+            cleaned += " ";
+            prevSpace = true;
+          }
+        }
+        return cleaned.trim();
+      }
+
+      function hasNonEmptyText(val) {
+        return typeof val === "string" && val.trim().length > 0;
+      }
+
+      function getCleanPoemLines(plant) {
+        if (!plant || plant.nguon_thu_muc === true) return [];
+        if (!Array.isArray(plant.bai_tho)) return [];
+        var list = [];
+        for (var i = 0; i < plant.bai_tho.length; i++) {
+          var line = plant.bai_tho[i];
+          if (typeof line === "string" && line.trim().length > 0) {
+            list.push(line.trim());
+          }
+        }
+        return list;
+      }
+
+      function getCleanImages(plant) {
+        if (!plant || !Array.isArray(plant.hinh_anh)) return [];
+        var list = [];
+        var seen = {};
+        for (var i = 0; i < plant.hinh_anh.length; i++) {
+          var img = plant.hinh_anh[i];
+          if (typeof img === "string" && img.trim().length > 0) {
+            var path = img.trim();
+            if (!seen[path]) {
+              seen[path] = true;
+              list.push(path);
+            }
+          }
+        }
+        return list;
+      }
+
+      function populatePartFilter(plants) {
+        var uniqueMap = {};
+        for (var i = 0; i < plants.length; i++) {
+          var parts = plants[i].bo_phan_loc;
+          if (!Array.isArray(parts)) continue;
+          for (var j = 0; j < parts.length; j++) {
+            var p = String(parts[j] || "").trim();
+            if (!p) continue;
+            var key = normalizeText(p);
+            if (key && !uniqueMap[key]) {
+              uniqueMap[key] = p;
+            }
+          }
+        }
+
+        var sortedParts = Object.keys(uniqueMap).map(function (k) {
+          return uniqueMap[k];
         });
-    }
 
-    function matchesFilter(plant, query, selectedPart) {
-      if (selectedPart) {
-        const plantPartNorm = normalizeText(plant.bo_phan_dung || "");
-        if (!plantPartNorm.includes(normalizeText(selectedPart))) {
-          return false;
+        sortedParts.sort(function (a, b) {
+          return a.localeCompare(b, "vi", { sensitivity: "base" });
+        });
+
+        els.partFilter.innerHTML = '<option value="">Tất cả bộ phận dùng</option>';
+        for (var k = 0; k < sortedParts.length; k++) {
+          var opt = document.createElement("option");
+          opt.value = sortedParts[k];
+          opt.textContent = sortedParts[k];
+          els.partFilter.appendChild(opt);
         }
       }
 
-      if (!query) return true;
+      function matchesSearch(plant, normQuery) {
+        if (!normQuery) return true;
 
-      const q = normalizeText(query);
-      const searchableFields = [
-        plant.ten_chinh,
-        plant.ten_khac,
-        plant.ten_khoa_hoc,
-        plant.bo_phan_dung,
-        ...(Array.isArray(plant.bai_tho) ? plant.bai_tho : []),
-      ];
+        var fieldsToSearch = [
+          plant.ten_chinh,
+          plant.ten_khac,
+          plant.ten_khoa_hoc,
+          plant.bo_phan_dung,
+          plant.ho,
+          plant.lop,
+          plant.nganh,
+          plant.sinh_canh,
+          plant.dieu_kien_canh_tac
+        ];
 
-      // Người dùng khác có thể tìm thêm theo công năng, chủ trị, TVQK
-      if (currentRole === "monk") {
-        searchableFields.push(plant.tvqk, plant.cong_nang, plant.chu_tri, plant.lieu_luong, plant.luu_y);
+        var poemLines = getCleanPoemLines(plant);
+        for (var p = 0; p < poemLines.length; p++) {
+          fieldsToSearch.push(poemLines[p]);
+        }
+
+        if (state.role === "other") {
+          fieldsToSearch.push(
+            plant.tvqk,
+            plant.cong_nang,
+            plant.chu_tri,
+            plant.lieu_luong,
+            plant.bao_che,
+            plant.luu_y
+          );
+        }
+
+        for (var i = 0; i < fieldsToSearch.length; i++) {
+          var val = fieldsToSearch[i];
+          if (hasNonEmptyText(val) && normalizeText(val).indexOf(normQuery) !== -1) {
+            return true;
+          }
+        }
+        return false;
       }
 
-      return normalizeText(searchableFields.join(" ")).includes(q);
-    }
-
-    function renderList() {
-      const query = document.getElementById("searchInput").value.trim();
-      const selectedPart = document.getElementById("partFilter").value;
-      const grid = document.getElementById("plantGrid");
-
-      const filtered = plantsData.filter((p) => matchesFilter(p, query, selectedPart));
-      document.getElementById("countText").textContent =
-        `Hiển thị ${filtered.length} / ${plantsData.length} loại thực vật`;
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">Không tìm thấy loại thực vật phù hợp.</div>`;
-        return;
+      function matchesPart(plant, selectedPart) {
+        if (!selectedPart) return true;
+        var targetNorm = normalizeText(selectedPart);
+        var parts = Array.isArray(plant.bo_phan_loc) ? plant.bo_phan_loc : [];
+        for (var i = 0; i < parts.length; i++) {
+          if (normalizeText(parts[i]) === targetNorm) {
+            return true;
+          }
+        }
+        return false;
       }
 
-      grid.innerHTML = filtered
-        .map((plant) => {
-          const firstImg = Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0 ? plant.hinh_anh[0] : "";
-          const thumbHtml = firstImg
-            ? `<img class="card-thumb" src="${escapeHtml(firstImg)}" alt="${escapeHtml(plant.ten_chinh)}" loading="lazy" />`
-            : `<div class="card-thumb-empty">Chưa có ảnh</div>`;
-
-          const extraSummary =
-            currentRole === "monk" && plant.chu_tri
-              ? `<div class="card-sub"><strong>Chủ trị:</strong> ${escapeHtml(plant.chu_tri)}</div>`
-              : plant.ten_khac
-              ? `<div class="card-sub">Tên khác: ${escapeHtml(plant.ten_khac)}</div>`
-              : "";
-
-          return `
-            <article class="card" onclick="openModalById('${escapeHtml(plant.id)}')">
-              ${thumbHtml}
-              <div class="card-body">
-                <h3 class="card-title">${escapeHtml(plant.ten_chinh)}</h3>
-                ${plant.ten_khoa_hoc ? `<div class="sci-name">${escapeHtml(plant.ten_khoa_hoc)}</div>` : ""}
-                ${extraSummary}
-                <div class="badge-row">
-                  ${plant.bo_phan_dung ? `<span class="badge">${escapeHtml(plant.bo_phan_dung)}</span>` : ""}
-                  ${Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0
-                    ? `<span class="badge">${plant.hinh_anh.length} ảnh</span>`
-                    : ""}
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    function openModalById(id) {
-      const plant = plantsData.find((p) => p.id === id);
-      if (plant) openModal(plant);
-    }
-
-    function openModal(plant) {
-      selectedPlantId = plant.id;
-      document.getElementById("modalTitle").textContent = plant.ten_chinh || "Chi tiết thực vật";
-      document.getElementById("modalSci").textContent = plant.ten_khoa_hoc || "";
-
-      const imagesHtml =
-        Array.isArray(plant.hinh_anh) && plant.hinh_anh.length > 0
-          ? `<div class="gallery">
-              ${plant.hinh_anh
-                .map(
-                  (src) =>
-                    `<img src="${escapeHtml(src)}" alt="${escapeHtml(plant.ten_chinh)}" onclick="window.open('${escapeHtml(src)}', '_blank')" />`
-                )
-                .join("")}
-            </div>`
-          : `<p class="card-sub">Chưa có hình ảnh cho mục này.</p>`;
-
-      const poemText = Array.isArray(plant.bai_tho) ? plant.bai_tho.join("\n") : plant.bai_tho || "";
-
-      const studentFields = [
-        plant.ten_khac && `<div class="field-item"><div class="field-label">Tên khác</div><div>${escapeHtml(plant.ten_khac)}</div></div>`,
-        plant.bo_phan_dung && `<div class="field-item"><div class="field-label">Bộ phận dùng</div><div>${escapeHtml(plant.bo_phan_dung)}</div></div>`,
-        poemText && `<div class="field-item"><div class="field-label">Đặc điểm / Tính vị (thơ)</div><div class="poem">${escapeHtml(poemText)}</div></div>`,
-      ].filter(Boolean);
-
-      const monkFields =
-        currentRole === "monk"
-          ? [
-              plant.tvqk && `<div class="field-item"><div class="field-label">TVQK</div><div>${escapeHtml(plant.tvqk)}</div></div>`,
-              plant.cong_nang && `<div class="field-item"><div class="field-label">Công năng</div><div>${escapeHtml(plant.cong_nang)}</div></div>`,
-              plant.chu_tri && `<div class="field-item"><div class="field-label">Chủ trị</div><div>${escapeHtml(plant.chu_tri)}</div></div>`,
-              plant.lieu_luong && `<div class="field-item"><div class="field-label">Liều lượng & cách dùng</div><div>${escapeHtml(plant.lieu_luong)}</div></div>`,
-              plant.luu_y && `<div class="field-item warn-box"><div class="field-label">Lưu ý</div><div>${escapeHtml(plant.luu_y)}</div></div>`,
-            ].filter(Boolean)
-          : [];
-
-      document.getElementById("modalBody").innerHTML = `
-        ${imagesHtml}
-        <div class="field-list">
-          ${[...studentFields, ...monkFields].join("")}
-        </div>
-      `;
-
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function closeModal() {
-      selectedPlantId = null;
-      document.getElementById("detailModal").classList.remove("open");
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === "detailModal") closeModal();
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-    });
-
-    async function init() {
-      setRole(currentRole);
-      try {
-        const res = await fetch("data/plants.json");
-        if (!res.ok) throw new Error("Không tải được data/plants.json");
-        plantsData = await res.json();
-        populatePartFilter(plantsData);
-        renderList();
-      } catch (err) {
-        document.getElementById("countText").textContent = "Lỗi tải dữ liệu";
-        document.getElementById("plantGrid").innerHTML = `
-          <div class="empty-state">
-            Không đọc được <code>data/plants.json</code>. Hãy chạy qua local server (ví dụ <code>python -m http.server</code>) và kiểm tra đã chạy <code>parse_docs.py</code> chưa.
-          </div>
-        `;
+      function getFilteredPlants() {
+        var normQuery = normalizeText(state.searchQuery);
+        var filtered = [];
+        for (var i = 0; i < state.plants.length; i++) {
+          var pl = state.plants[i];
+          if (matchesSearch(pl, normQuery) && matchesPart(pl, state.selectedPart)) {
+            filtered.push(pl);
+          }
+        }
+        return filtered;
       }
-    }
 
-    init();
+      function updateRoleUI() {
+        var isStudent = state.role === "student";
+        els.roleStudentBtn.classList.toggle("active", isStudent);
+        els.roleStudentBtn.setAttribute("aria-pressed", isStudent ? "true" : "false");
+        els.roleOtherBtn.classList.toggle("active", !isStudent);
+        els.roleOtherBtn.setAttribute("aria-pressed", !isStudent ? "true" : "false");
+
+        els.roleHint.textContent = isStudent
+          ? "Chế độ Học sinh: hiển thị tên gọi, phân loại thực vật, sinh cảnh và bài thơ (nếu có)."
+          : "Chế độ Người dùng khác: hiển thị đầy đủ thông tin dược liệu, sinh cảnh, canh tác và lưu ý.";
+      }
+
+      function syncBodyLock() {
+        if (isDetailModalOpen() || isLightboxOpen()) {
+          document.body.classList.add("modal-open");
+        } else {
+          document.body.classList.remove("modal-open");
+        }
+      }
+
+      function renderGrid(filteredPlants) {
+        els.plantGrid.innerHTML = "";
+        var total = filteredPlants.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (state.currentPage > totalPages) {
+          state.currentPage = totalPages;
+        }
+        if (state.currentPage < 1) {
+          state.currentPage = 1;
+        }
+
+        var startIdx = (state.currentPage - 1) * PAGE_SIZE;
+        var endIdx = Math.min(total, startIdx + PAGE_SIZE);
+
+        els.resultSummary.textContent =
+          "Hiển thị " +
+          total +
+          " kết quả / " +
+          state.plants.length +
+          " loài (Trang " +
+          state.currentPage +
+          "/" +
+          totalPages +
+          ")";
+
+        if (total === 0) {
+          var emptyDiv = document.createElement("div");
+          emptyDiv.className = "empty-state";
+          emptyDiv.textContent = "Không tìm thấy loài thực vật phù hợp với từ khóa hoặc bộ phận dùng đã chọn.";
+          els.plantGrid.appendChild(emptyDiv);
+          renderPagination(0, 1);
+          return;
+        }
+
+        for (var i = startIdx; i < endIdx; i++) {
+          var plant = filteredPlants[i];
+          var imgs = getCleanImages(plant);
+
+          var card = document.createElement("article");
+          card.className = "plant-card";
+          card.setAttribute("data-id", plant.id);
+
+          var thumb = document.createElement("div");
+          thumb.className = "card-thumb";
+          if (imgs.length > 0) {
+            (function (thumbEl, srcUrl, altText) {
+              var imgEl = document.createElement("img");
+              imgEl.src = srcUrl;
+              imgEl.alt = altText;
+              imgEl.loading = "lazy";
+              imgEl.addEventListener("error", function () {
+                thumbEl.innerHTML = "";
+                var fallback = document.createElement("span");
+                fallback.className = "no-img";
+                fallback.textContent = "Chưa có hình ảnh";
+                thumbEl.appendChild(fallback);
+              });
+              thumbEl.appendChild(imgEl);
+            })(thumb, imgs[0], plant.ten_chinh || "Hình ảnh dược liệu");
+          } else {
+            var noImg = document.createElement("span");
+            noImg.className = "no-img";
+            noImg.textContent = "Chưa có hình ảnh";
+            thumb.appendChild(noImg);
+          }
+
+          var body = document.createElement("div");
+          body.className = "card-body";
+
+          var title = document.createElement("h3");
+          title.className = "card-title";
+          title.textContent = plant.ten_chinh || "Cây Thuốc";
+          body.appendChild(title);
+
+          if (hasNonEmptyText(plant.ten_khoa_hoc)) {
+            var sci = document.createElement("p");
+            sci.className = "card-sci";
+            sci.textContent = plant.ten_khoa_hoc.trim();
+            body.appendChild(sci);
+          }
+
+          if (hasNonEmptyText(plant.bo_phan_dung)) {
+            var partRow = document.createElement("div");
+            partRow.className = "card-meta";
+            var strongPart = document.createElement("strong");
+            strongPart.textContent = "Bộ phận dùng: ";
+            partRow.appendChild(strongPart);
+            partRow.appendChild(document.createTextNode(plant.bo_phan_dung.trim()));
+            body.appendChild(partRow);
+          }
+
+          if (hasNonEmptyText(plant.ho)) {
+            var famRow = document.createElement("div");
+            famRow.className = "card-meta";
+            var strongFam = document.createElement("strong");
+            strongFam.textContent = "Họ: ";
+            famRow.appendChild(strongFam);
+            famRow.appendChild(document.createTextNode(plant.ho.trim()));
+            body.appendChild(famRow);
+          }
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+
+          (function (selectedId) {
+            card.addEventListener("click", function () {
+              openDetailModal(selectedId);
+            });
+          })(plant.id);
+
+          els.plantGrid.appendChild(card);
+        }
+
+        renderPagination(total, totalPages);
+      }
+
+      function renderPagination(totalItems, totalPages) {
+        els.paginationBar.innerHTML = "";
+        if (totalItems === 0 || totalPages <= 1) {
+          return;
+        }
+
+        var prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-btn";
+        prevBtn.textContent = "← Trước";
+        prevBtn.disabled = state.currentPage <= 1;
+        prevBtn.addEventListener("click", function () {
+          if (state.currentPage > 1) {
+            goToPage(state.currentPage - 1);
+          }
+        });
+        els.paginationBar.appendChild(prevBtn);
+
+        for (var p = 1; p <= totalPages; p++) {
+          (function (pageNum) {
+            var numBtn = document.createElement("button");
+            numBtn.type = "button";
+            numBtn.className = "page-btn" + (pageNum === state.currentPage ? " active" : "");
+            numBtn.textContent = String(pageNum);
+            numBtn.addEventListener("click", function () {
+              goToPage(pageNum);
+            });
+            els.paginationBar.appendChild(numBtn);
+          })(p);
+        }
+
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-btn";
+        nextBtn.textContent = "Sau →";
+        nextBtn.disabled = state.currentPage >= totalPages;
+        nextBtn.addEventListener("click", function () {
+          if (state.currentPage < totalPages) {
+            goToPage(state.currentPage + 1);
+          }
+        });
+        els.paginationBar.appendChild(nextBtn);
+      }
+
+      function goToPage(pageNum) {
+        state.currentPage = pageNum;
+        renderGrid(getFilteredPlants());
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function appendDetailRow(container, label, value, isWarning) {
+        if (!hasNonEmptyText(value)) return;
+        var row = document.createElement("div");
+        row.className = isWarning ? "detail-warning" : "detail-row";
+
+        var lbl = document.createElement("div");
+        lbl.className = "detail-label";
+        lbl.textContent = label;
+
+        var val = document.createElement("div");
+        val.className = "detail-value";
+        val.textContent = value.trim();
+
+        row.appendChild(lbl);
+        row.appendChild(val);
+        container.appendChild(row);
+      }
+
+      function openDetailModal(plantId) {
+        var found = null;
+        for (var i = 0; i < state.plants.length; i++) {
+          if (state.plants[i].id === plantId) {
+            found = state.plants[i];
+            break;
+          }
+        }
+        if (!found) return;
+
+        state.activePlantId = plantId;
+        els.modalTitle.textContent = found.ten_chinh || "Cây Thuốc";
+        els.modalSubtitle.textContent = hasNonEmptyText(found.ten_khoa_hoc)
+          ? found.ten_khoa_hoc.trim()
+          : "";
+
+        els.modalGallery.innerHTML = "";
+        var imgs = getCleanImages(found);
+        if (imgs.length === 0) {
+          els.modalGallery.style.display = "none";
+        } else {
+          els.modalGallery.style.display = "grid";
+          for (var g = 0; g < imgs.length; g++) {
+            (function (srcPath, indexNum, plantName) {
+              var item = document.createElement("div");
+              item.className = "gallery-item";
+              var im = document.createElement("img");
+              im.src = srcPath;
+              im.alt = plantName + " - Ảnh " + (indexNum + 1);
+              im.loading = "lazy";
+              im.addEventListener("error", function () {
+                item.style.display = "none";
+              });
+              im.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                openLightbox(srcPath, plantName + " — Ảnh " + (indexNum + 1));
+              });
+              item.appendChild(im);
+              els.modalGallery.appendChild(item);
+            })(imgs[g], g, found.ten_chinh || "Cây Thuốc");
+          }
+        }
+
+        els.modalFields.innerHTML = "";
+        appendDetailRow(els.modalFields, "Tên Việt Nam", found.ten_chinh, false);
+        appendDetailRow(els.modalFields, "Tên khác", found.ten_khac, false);
+        appendDetailRow(els.modalFields, "Tên khoa học", found.ten_khoa_hoc, false);
+        appendDetailRow(els.modalFields, "Bộ phận dùng", found.bo_phan_dung, false);
+        appendDetailRow(els.modalFields, "Họ", found.ho, false);
+        appendDetailRow(els.modalFields, "Lớp", found.lop, false);
+        appendDetailRow(els.modalFields, "Ngành", found.nganh, false);
+        appendDetailRow(els.modalFields, "Sinh cảnh thường hiện diện", found.sinh_canh, false);
+        appendDetailRow(els.modalFields, "Điều kiện canh tác", found.dieu_kien_canh_tac, false);
+
+        if (state.role === "other") {
+          appendDetailRow(els.modalFields, "Tính vị quy kinh (TVQK)", found.tvqk, false);
+          appendDetailRow(els.modalFields, "Công năng / Công dụng", found.cong_nang, false);
+          appendDetailRow(els.modalFields, "Chủ trị", found.chu_tri, false);
+          appendDetailRow(els.modalFields, "Liều lượng", found.lieu_luong, false);
+          appendDetailRow(els.modalFields, "Bào chế", found.bao_che, false);
+          appendDetailRow(els.modalFields, "Lưu ý", found.luu_y, true);
+        }
+
+        var poemLines = getCleanPoemLines(found);
+        if (poemLines.length > 0) {
+          var poemWrap = document.createElement("div");
+          poemWrap.className = "detail-row";
+
+          var poemLbl = document.createElement("div");
+          poemLbl.className = "detail-label";
+          poemLbl.textContent = "Bài thơ";
+
+          var poemBox = document.createElement("div");
+          poemBox.className = "poem-box";
+          for (var p = 0; p < poemLines.length; p++) {
+            var pLine = document.createElement("div");
+            pLine.className = "poem-line";
+            pLine.textContent = poemLines[p];
+            poemBox.appendChild(pLine);
+          }
+
+          poemWrap.appendChild(poemLbl);
+          poemWrap.appendChild(poemBox);
+          els.modalFields.appendChild(poemWrap);
+        }
+
+        els.detailModal.classList.add("open");
+        if (els.modalScroll) {
+          els.modalScroll.scrollTop = 0;
+        }
+        syncBodyLock();
+      }
+
+      function closeDetailModal() {
+        els.detailModal.classList.remove("open");
+        state.activePlantId = null;
+        syncBodyLock();
+      }
+
+      function openLightbox(src, caption) {
+        els.lightboxImg.src = src;
+        els.lightboxImg.alt = caption || "Ảnh phóng to";
+        els.lightboxCaption.textContent = caption || "";
+        els.lightbox.classList.add("open");
+        syncBodyLock();
+      }
+
+      function closeLightbox() {
+        els.lightbox.classList.remove("open");
+        els.lightboxImg.src = "";
+        els.lightboxCaption.textContent = "";
+        syncBodyLock();
+      }
+
+      function isLightboxOpen() {
+        return els.lightbox.classList.contains("open");
+      }
+
+      function isDetailModalOpen() {
+        return els.detailModal.classList.contains("open");
+      }
+
+      function bindEvents() {
+        els.roleStudentBtn.addEventListener("click", function () {
+          if (state.role !== "student") {
+            state.role = "student";
+            saveRole("student");
+            state.currentPage = 1;
+            updateRoleUI();
+            renderGrid(getFilteredPlants());
+            if (isDetailModalOpen() && state.activePlantId) {
+              openDetailModal(state.activePlantId);
+            }
+          }
+        });
+
+        els.roleOtherBtn.addEventListener("click", function () {
+          if (state.role !== "other") {
+            state.role = "other";
+            saveRole("other");
+            state.currentPage = 1;
+            updateRoleUI();
+            renderGrid(getFilteredPlants());
+            if (isDetailModalOpen() && state.activePlantId) {
+              openDetailModal(state.activePlantId);
+            }
+          }
+        });
+
+        els.searchInput.addEventListener("input", function () {
+          state.searchQuery = els.searchInput.value || "";
+          state.currentPage = 1;
+          renderGrid(getFilteredPlants());
+        });
+
+        els.partFilter.addEventListener("change", function () {
+          state.selectedPart = els.partFilter.value || "";
+          state.currentPage = 1;
+          renderGrid(getFilteredPlants());
+        });
+
+        els.closeModalBtn.addEventListener("click", function () {
+          closeDetailModal();
+        });
+
+        els.detailModal.addEventListener("click", function (ev) {
+          if (ev.target === els.detailModal) {
+            closeDetailModal();
+          }
+        });
+
+        els.closeLightboxBtn.addEventListener("click", function () {
+          closeLightbox();
+        });
+
+        els.lightbox.addEventListener("click", function (ev) {
+          if (ev.target === els.lightbox) {
+            closeLightbox();
+          }
+        });
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" || ev.keyCode === 27) {
+            if (isLightboxOpen()) {
+              closeLightbox();
+              return;
+            }
+            if (isDetailModalOpen()) {
+              closeDetailModal();
+            }
+          }
+        });
+      }
+
+      function init() {
+        updateRoleUI();
+        bindEvents();
+
+        fetch("data/plants.json", { cache: "no-store" })
+          .then(function (resp) {
+            if (!resp.ok) {
+              throw new Error("HTTP " + resp.status);
+            }
+            return resp.json();
+          })
+          .then(function (data) {
+            state.plants = Array.isArray(data) ? data : [];
+            populatePartFilter(state.plants);
+            renderGrid(getFilteredPlants());
+          })
+          .catch(function () {
+            els.resultSummary.textContent = "Không thể tải dữ liệu data/plants.json.";
+            els.plantGrid.innerHTML =
+              '<div class="empty-state">Vui lòng chạy qua máy chủ cục bộ (ví dụ: <code>python -m http.server</code>) hoặc GitHub Pages và kiểm tra file <code>data/plants.json</code>.</div>';
+          });
+      }
+
+      init();
+    })();
   </script>
 </body>
 </html>

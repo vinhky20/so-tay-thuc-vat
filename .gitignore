@@ -1,4 +1,4 @@
+raw_docs/
 __pycache__/
 *.pyc
-.venv/
-venv/
+data/.tmp_meta/
