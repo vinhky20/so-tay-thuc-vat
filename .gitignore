@@ -1,0 +1,6 @@
+raw_docs/
+__pycache__/
+*.pyc
+data/.tmp_meta/
+submissions.csv
+submissions_files/

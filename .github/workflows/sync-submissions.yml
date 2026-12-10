@@ -1,0 +1,44 @@
+name: Sync Approved Submissions
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # Tự động kiểm tra Google Sheet mỗi 6 tiếng
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-submissions]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pillow
+
+      - name: Import approved rows from Google Sheet
+        run: |
+          python import_submissions.py --csv-url "${{ secrets.SHEET_CSV_URL }}" --approved-only --overwrite
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "Cay Thuoc Auto-Sync"
+          git config user.email "actions@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain data/)" ]]; then
+            git add data/plants.json data/images/ data/submissions_approved.json data/imported_row_hashes.json
+            git commit -m "Auto-sync approved plant submissions from Google Sheet"
+            git push
+          else
+            echo "Không có thay đổi mới."
+          fi
